@@ -16,6 +16,7 @@ export default defineConfig({
         events: 'events.html',
         pricing: 'pricing.html',
         elon: 'elon.html',
+        support: 'support.html',
       },
     },
   },
