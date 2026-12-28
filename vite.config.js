@@ -42,6 +42,7 @@ export default defineConfig({
         pricing: 'pricing.html',
         elon: 'elon.html',
         support: 'support.html',
+        booked: 'booked.html',
       },
     },
   },

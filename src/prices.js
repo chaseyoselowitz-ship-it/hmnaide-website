@@ -102,7 +102,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'How do I book my first visit?',
-    a: 'Pick a location, choose a time and pay $150 when you book. No membership is needed to start.',
+    a: 'Pick a location and pay $150. Then you choose your time. No membership is needed to start.',
   },
   {
     q: 'Is there a minimum commitment?',
