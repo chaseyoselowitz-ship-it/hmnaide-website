@@ -2028,8 +2028,7 @@ footer {
 }
 
 /* ===== Location pop-up (BookingModal) =====
-   Opened by every "Book your visit" button. Picking a location hands over to
-   that location's paid Calendly event. */
+   Opened by every "Book your visit" button. Pick a location, then pay. */
 .book-modal {
   margin: auto;
   width: min(480px, calc(100vw - 2rem));
@@ -2071,7 +2070,8 @@ footer {
   margin: 0.25rem 2.5rem 0.75rem 0;
 }
 .book-modal-sub { color: var(--w-body); line-height: 1.5; margin-bottom: 1.5rem; }
-.book-modal-list { list-style: none; display: grid; gap: 0.6rem; }
+.book-modal-list { border: 0; display: grid; gap: 0.6rem; }
+.book-modal-legend { font-weight: 700; margin-bottom: 0.6rem; }
 .book-modal-loc {
   display: flex;
   align-items: center;
@@ -2081,21 +2081,48 @@ footer {
   border: 1px solid var(--w-rule);
   border-radius: 12px;
   color: var(--text-main);
-  text-decoration: none;
+  cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
 .book-modal-loc:hover,
-.book-modal-loc:focus-visible {
+.book-modal-loc:has(:checked),
+.book-modal-loc:has(:focus-visible) {
   border-color: var(--emerald);
   background: var(--tint);
   outline: none;
 }
 .book-modal-loc-name { display: block; font-size: 1.1rem; font-weight: 800; }
 .book-modal-loc-area { display: block; color: var(--w-eyebrow); font-size: 0.9rem; margin-top: 0.15rem; }
-.book-modal-arrow { color: var(--emerald); font-size: 1.25rem; }
+.book-modal-loc input { width: 1.25rem; height: 1.25rem; accent-color: var(--emerald); }
+.book-modal-email { display: block; margin-top: 1.25rem; font-weight: 700; }
+.book-modal-email input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--w-rule);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.book-modal-email input:focus { border-color: var(--emerald); outline: none; }
+.book-modal-error { margin-top: 1rem; line-height: 1.5; font-weight: 700; }
+.book-modal-pay { width: 100%; margin-top: 1.25rem; }
+.book-modal-pay:disabled { opacity: 0.6; cursor: wait; }
 .book-modal-alt { margin-top: 1.5rem; color: var(--w-eyebrow); font-size: 0.9rem; }
 .book-modal-alt a { color: var(--w-body); }
 .book-modal-alt a:hover { color: var(--emerald); }
 @media (max-width: 480px) {
   .book-modal-inner { padding: 1.5rem; }
 }
+
+/* ===== /booked: Calendly times, shown after payment ===== */
+.booked-times { height: 1100px; margin-top: 2rem; }
+@media (min-width: 1000px) {
+  .booked-times { height: 720px; }
+}
+.booked-help { margin: 2rem 0 4rem; text-align: center; color: var(--w-body); }
+.booked-help a { color: var(--emerald); }

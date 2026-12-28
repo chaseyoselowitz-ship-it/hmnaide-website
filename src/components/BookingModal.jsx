@@ -1,40 +1,56 @@
-import { useEffect, useRef } from 'react';
-import {
-  LOCATIONS,
-  CONTACT_HREF,
-  onPickerOpen,
-  loadCalendly,
-  openCalendly,
-  locationHref,
-} from '../booking.js';
+import { useEffect, useRef, useState } from 'react';
+import { LOCATIONS, CONTACT_HREF, onPickerOpen } from '../booking.js';
 import { FIRST_VISIT, usd } from '../prices.js';
 
-// The location picker every "Book your visit" button opens. Choosing a
-// location hands over to that location's paid Calendly event.
+// The pop-up every "Book your visit" button opens. The visitor picks a
+// location, then pays on Stripe. Times only open after payment, on /booked.
 export default function BookingModal() {
   const ref = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
-  useEffect(
-    () =>
-      onPickerOpen(() => {
-        loadCalendly();
-        ref.current?.showModal();
-      }),
-    [],
-  );
+  useEffect(() => onPickerOpen(() => ref.current?.showModal()), []);
+
+  // Coming back from Stripe with the back button can restore this page as it
+  // was, with the button still busy.
+  useEffect(() => {
+    const reset = () => setBusy(false);
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
 
   // Click on the dimmed backdrop closes it.
   function onBackdrop(e) {
     if (e.target === ref.current) ref.current.close();
   }
 
-  function onPick(e, loc) {
-    if (openCalendly(e, loc.bookingUrl)) ref.current.close();
+  async function onSubmit(e) {
+    e.preventDefault();
+    const { location, email } = Object.fromEntries(new FormData(e.currentTarget));
+    setBusy(true);
+    setError('');
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ location, email }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error, { cause: 'api' });
+      window.location.assign(data.url);
+    } catch (err) {
+      setError(
+        err.cause === 'api'
+          ? err.message
+          : 'We could not open the payment page. Please try again or email us.',
+      );
+      setBusy(false);
+    }
   }
 
   return (
     <dialog ref={ref} className="book-modal" onClick={onBackdrop} aria-labelledby="book-modal-title">
-      <div className="book-modal-inner">
+      <form className="book-modal-inner" onSubmit={onSubmit}>
         <button
           type="button"
           className="book-modal-close"
@@ -47,32 +63,34 @@ export default function BookingModal() {
           Book your first visit
         </h2>
         <p className="book-modal-sub">
-          Choose where you’d like to train. Next you’ll pick a time and pay{' '}
-          {usd(FIRST_VISIT.price)} to confirm.
+          Choose your location and pay {usd(FIRST_VISIT.price)}. Then pick your time.
         </p>
-        <ul className="book-modal-list">
+        <fieldset className="book-modal-list">
+          <legend className="book-modal-legend">Location</legend>
           {LOCATIONS.map((loc) => (
-            <li key={loc.id}>
-              <a
-                className="book-modal-loc"
-                href={locationHref(loc)}
-                onClick={(e) => onPick(e, loc)}
-              >
-                <span>
-                  <span className="book-modal-loc-name">{loc.name}</span>
-                  <span className="book-modal-loc-area">
-                    {loc.address ? `${loc.address}, ${loc.area}` : loc.area}
-                  </span>
+            <label className="book-modal-loc" key={loc.id}>
+              <span>
+                <span className="book-modal-loc-name">{loc.name}</span>
+                <span className="book-modal-loc-area">
+                  {loc.address ? `${loc.address}, ${loc.area}` : loc.area}
                 </span>
-                <span className="book-modal-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
+              </span>
+              <input type="radio" name="location" value={loc.id} required />
+            </label>
           ))}
-        </ul>
+        </fieldset>
+        <label className="book-modal-email">
+          Email
+          <input type="email" name="email" autoComplete="email" required />
+        </label>
+        {error && <p className="book-modal-error" role="alert">{error}</p>}
+        <button type="submit" className="btn-pill btn-pill--primary book-modal-pay" disabled={busy}>
+          {busy ? 'Opening payment…' : `Pay ${usd(FIRST_VISIT.price)}`}
+        </button>
         <p className="book-modal-alt">
           Questions first? <a href={CONTACT_HREF}>Email us</a>
         </p>
-      </div>
+      </form>
     </dialog>
   );
 }
