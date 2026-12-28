@@ -1,6 +1,5 @@
 import DitherCanvas from './DitherCanvas';
-import { BOOK_HREF } from '../booking.js'
-import { FIRST_VISIT, usd } from '../prices.js'
+import { BOOK_HREF, openPicker } from '../booking.js'
 
 export default function Hero() {
   return (
@@ -15,15 +14,15 @@ export default function Hero() {
           coaching, for everyday athletes up to world champions.
         </p>
         <div className="hero-ctas">
-          <a href={BOOK_HREF} className="link-small link-small--primary">
-            Book your first visit · {usd(FIRST_VISIT.price)}
+          <a href={BOOK_HREF} onClick={openPicker} className="link-small link-small--primary">
+            Book your visit
           </a>
           <a href="/pricing" className="link-small hero-pricing">
             See pricing →
           </a>
         </div>
         <span className="hero-micro">
-          60-min assessment + first session · Davie · East Boca · West Delray
+          Davie · East Boca · West Delray
         </span>
       </div>
     </section>

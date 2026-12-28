@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
-import { BOOK_HREF } from '../booking.js'
+import { BOOK_HREF, openPicker } from '../booking.js'
 
 // Submissions are sent through Formspree (form ID mbdvwzek).
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mbdvwzek';
@@ -46,8 +46,8 @@ export default function ContactUs() {
               </p>
               <p className="contact-alt">
                 Looking for coaching?{' '}
-                <a className="contact-alt-link" href={BOOK_HREF}>
-                  Book your first visit.
+                <a className="contact-alt-link" href={BOOK_HREF} onClick={openPicker}>
+                  Book your visit.
                 </a>
               </p>
 

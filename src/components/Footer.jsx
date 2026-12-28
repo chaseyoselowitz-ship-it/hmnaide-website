@@ -1,5 +1,5 @@
 import Logo from './Logo';
-import { BOOK_HREF, CONTACT_EMAIL, CONTACT_HREF } from '../booking.js'
+import { BOOK_HREF, CONTACT_EMAIL, CONTACT_HREF, openPicker } from '../booking.js'
 
 export default function Footer() {
   return (
@@ -24,8 +24,8 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <div className="footer-header">Connect</div>
-            <a href={BOOK_HREF} className="footer-link">
-              Book your first visit
+            <a href={BOOK_HREF} onClick={openPicker} className="footer-link">
+              Book your visit
             </a>
             <a href={CONTACT_HREF} className="footer-link">
               {CONTACT_EMAIL}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Logo from './Logo';
-import { BOOK_HREF } from '../booking.js'
+import BookingModal from './BookingModal';
+import { BOOK_HREF, openPicker } from '../booking.js'
 
 export default function Header() {
   // The header is fixed and transparent over the hero. Once the page scrolls
@@ -28,10 +29,11 @@ export default function Header() {
         <a href="https://hmnaide.substack.com/" className="btn-pill nav-hide-md">
           Newsletter
         </a>
-        <a href={BOOK_HREF} className="btn-pill btn-pill--primary nav-apply">
-          Book first visit
+        <a href={BOOK_HREF} onClick={openPicker} className="btn-pill btn-pill--primary nav-apply">
+          Book your visit
         </a>
       </nav>
+      <BookingModal />
     </header>
   );
 }

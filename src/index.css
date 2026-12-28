@@ -1090,7 +1090,7 @@ footer {
   .hero-title { font-size: clamp(2.5rem, 13vw, 4rem); }
   .hero-sub { font-size: 1.15rem; max-width: 100%; }
   .grid { display: flex; flex-direction: column; }
-  /* mobile: the sticky header keeps Pricing and Book first visit, hides the rest */
+  /* mobile: the sticky header keeps Pricing and Book your visit, hides the rest */
   .nav-group { gap: 0.4rem; }
   .nav-group a:not(.nav-apply):not(.nav-pricing) { display: none; }
   .nav-pricing { white-space: nowrap; padding: 0.6rem 0.9rem; font-size: 0.75rem; }
@@ -1748,14 +1748,36 @@ footer {
 
 .pricing-page section + section { margin-top: 4.5rem; }
 .pricing-page .border-top { padding-top: 4.5rem; }
+.pricing-page .vtest { padding-top: 0; }
+/* Three videos share the full content width at any screen size, cropped to
+   4:5 so they stay compact (full screen playback shows the whole frame). */
+.pricing-page .vtest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pricing-page .vtest-video { aspect-ratio: 4 / 5; }
+.pricing-page .vtest-who { color: var(--w-eyebrow); font-size: 0.9rem; line-height: 1.4; }
+.pricing-page .vtest-who .tcard-name { color: var(--w-claim); font-weight: 700; }
+@media (max-width: 860px) {
+  .pricing-page .vtest-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    max-width: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+  .pricing-page .vtest-card { scroll-snap-align: start; }
+}
 
+.price-hero { text-align: center; }
 .price-title {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.75rem, 7vw, 5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
-  margin: 0.75rem 0 1.25rem;
+  margin-bottom: 1rem;
 }
+.price-hero .price-lede { margin: 0 auto; }
+.pricing-page .price-hero + section { margin-top: 3rem; }
 
 .price-lede {
   color: var(--w-body);
@@ -1782,17 +1804,16 @@ footer {
 }
 .price-email:hover { color: var(--paper); border-color: var(--paper); }
 
-.price-step-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--emerald);
-  margin-bottom: 1rem;
+.price-h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
 }
 .price-step-note {
-  color: var(--w-eyebrow);
-  margin: -0.5rem 0 1.5rem;
+  color: var(--w-body);
+  margin: -0.5rem 0 2rem;
 }
 
 /* Step 1: the first visit, the one thing you can buy */
@@ -1805,14 +1826,6 @@ footer {
   border-radius: 14px;
   padding: 2.25rem;
   background: var(--tint);
-}
-.first-visit-title { font-size: 1.75rem; font-weight: 800; }
-.first-visit-body {
-  color: var(--w-body);
-  font-size: 1.05rem;
-  line-height: 1.55;
-  margin-top: 0.5rem;
-  max-width: 56ch;
 }
 .first-visit-buy {
   display: flex;
@@ -1836,21 +1849,43 @@ footer {
   margin-top: 0.4rem;
 }
 
-.chip-list {
+.first-visit-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.first-visit-avatar {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+  flex: none; box-shadow: 0 0 0 2px var(--emerald);
+}
+.first-visit-title { font-size: 1.75rem; font-weight: 800; }
+.first-visit-body { color: var(--w-body); margin: 0.2rem 0 0; }
+.first-visit-note { color: var(--w-eyebrow); font-size: 0.85rem; }
+
+/* First visit: what happens in the hour */
+.visit-steps {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+  counter-reset: vstep;
+  display: grid;
+  gap: 1.1rem;
 }
-.chip {
+.visit-steps li {
+  counter-increment: vstep;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+.visit-steps li::before {
+  content: counter(vstep);
+  grid-row: span 2;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--emerald-ink);
+  font-weight: 800;
   font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--w-claim);
-  border: 1px solid var(--w-rule);
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
+  display: grid;
+  place-items: center;
 }
+.visit-step-title { font-weight: 800; }
+.visit-step-body { color: var(--w-body); line-height: 1.5; }
 
 /* Step 2: three plans, rows line up across cards */
 .plan-grid {
@@ -1873,15 +1908,12 @@ footer {
   left: 1.5rem;
   background: var(--emerald);
   color: var(--emerald-ink);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 700;
   border-radius: 999px;
   padding: 0.3rem 0.75rem;
 }
-.plan-type { color: var(--w-eyebrow); font-size: 0.85rem; }
-.plan-name { font-size: 1.35rem; font-weight: 800; margin-top: 0.25rem; }
+.plan-name { font-size: 1.35rem; font-weight: 800; }
 .plan-price {
   font-size: 2.5rem;
   font-weight: 800;
@@ -1895,18 +1927,29 @@ footer {
   color: var(--w-body);
   margin-left: 0.35rem;
 }
+.plan-tagline {
+  color: var(--emerald);
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+.plan-about {
+  color: var(--w-body);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+/* Side by side, give every description the same height so the rows below
+   line up across the three cards. */
+@media (min-width: 901px) {
+  .plan-about { min-height: 4.8em; }
+}
 .plan-row {
   border-top: 1px solid var(--w-divider);
-  padding: 0.75rem 0;
+  padding: 0.7rem 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
 }
-.plan-row dt {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--w-eyebrow);
-}
-.plan-row dd { margin-top: 0.2rem; font-weight: 600; }
+.plan-row dt { color: var(--w-eyebrow); }
+.plan-row dd { margin-top: 0.15rem; font-weight: 600; }
 .plan-row dd.plan-na { color: var(--w-eyebrow); font-weight: 500; }
 
 /* Included + terms */
@@ -1947,40 +1990,6 @@ footer {
 }
 .terms-list li::marker { color: var(--emerald); font-weight: 800; }
 
-/* Book: location picker */
-.book { scroll-margin-top: 5rem; }
-.book-head { max-width: none; margin-bottom: 1rem; }
-.book-lede { color: var(--w-body); font-size: 1.05rem; margin-bottom: 2rem; }
-.loc-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-.loc-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  border: 1px solid var(--w-rule);
-  border-radius: 14px;
-  padding: 1.75rem;
-  transition: border-color 0.2s;
-}
-.loc-card:hover { border-color: var(--emerald); }
-.loc-name { font-size: 1.35rem; font-weight: 800; }
-.loc-area { color: var(--w-body); margin-top: 0.25rem; }
-.loc-address {
-  display: inline-block;
-  margin-top: 0.75rem;
-  color: var(--w-eyebrow);
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-.loc-address:hover { color: var(--emerald); }
-.loc-book { align-self: flex-start; }
-.book-alt { color: var(--w-body); margin-top: 2rem; }
-
 .price-faq .faq-a p { max-width: 70ch; }
 
 .price-final { text-align: left; }
@@ -1989,13 +1998,6 @@ footer {
   font-weight: 800;
   line-height: 1.05;
   margin-bottom: 1rem;
-}
-
-.price-fine {
-  margin-top: 4rem;
-  color: var(--w-eyebrow);
-  font-size: 0.85rem;
-  max-width: 75ch;
 }
 
 /* Video testimonials */
@@ -2050,59 +2052,85 @@ footer {
   .first-visit { grid-template-columns: minmax(0, 1fr); padding: 1.5rem; }
   .first-visit-buy { align-items: flex-start; }
   .first-visit-price { text-align: left; }
-  .price-box, .loc-card { padding: 1.5rem; }
+  .price-box { padding: 1.5rem; }
   .price-ctas .btn-pill { width: 100%; }
 }
 
-/* ===== Homepage pricing preview ===== */
-.ptease-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-.ptease-card {
-  border: 1px solid var(--w-rule);
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.ptease-card--first { border: 2px solid var(--emerald); }
-.ptease-when {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--emerald);
-}
-.ptease-name { font-size: 1.1rem; font-weight: 800; margin-top: 0.25rem; }
-.ptease-price { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-.ptease-price span { font-size: 0.9rem; font-weight: 500; color: var(--w-body); margin-left: 0.25rem; letter-spacing: 0; }
-.ptease-detail { color: var(--w-body); font-size: 0.95rem; }
-.ptease-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
-  margin-top: 2rem;
-}
-@media (max-width: 900px) {
-  .ptease-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 520px) {
-  .ptease-grid { gap: 0.6rem; }
-  .ptease-card { padding: 1rem; }
-  .ptease-price { font-size: 1.6rem; }
-  .ptease-price span { display: block; margin-left: 0; font-size: 0.8rem; }
-  .ptease-detail { font-size: 0.85rem; }
-  .ptease-ctas .btn-pill { width: 100%; }
-}
-
-/* Phones: the header carries Pricing + Book first visit, so the logo drops
+/* Phones: the header carries Pricing + Book your visit, so the logo drops
    its wordmark to make room (the mark still links home). */
 @media (max-width: 480px) {
   header .logo-word { display: none; }
+}
+
+/* ===== Location pop-up (BookingModal) =====
+   Opened by every "Book your visit" button. Picking a location hands over to
+   that location's paid Calendly event. */
+.book-modal {
+  margin: auto;
+  width: min(480px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--w-rule);
+  border-radius: 16px;
+  background: #0b0f0e;
+  color: var(--text-main);
+}
+.book-modal::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.book-modal-inner {
+  position: relative;
+  padding: 2rem;
+}
+.book-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--w-rule);
+  background: transparent;
+  color: var(--paper);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.book-modal-close:hover { border-color: var(--paper); }
+.book-modal-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.25rem 2.5rem 0.75rem 0;
+}
+.book-modal-sub { color: var(--w-body); line-height: 1.5; margin-bottom: 1.5rem; }
+.book-modal-list { list-style: none; display: grid; gap: 0.6rem; }
+.book-modal-loc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--w-rule);
+  border-radius: 12px;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.book-modal-loc:hover,
+.book-modal-loc:focus-visible {
+  border-color: var(--emerald);
+  background: var(--tint);
+  outline: none;
+}
+.book-modal-loc-name { display: block; font-size: 1.1rem; font-weight: 800; }
+.book-modal-loc-area { display: block; color: var(--w-eyebrow); font-size: 0.9rem; margin-top: 0.15rem; }
+.book-modal-arrow { color: var(--emerald); font-size: 1.25rem; }
+.book-modal-alt { margin-top: 1.5rem; color: var(--w-eyebrow); font-size: 0.9rem; }
+.book-modal-alt a { color: var(--w-body); }
+.book-modal-alt a:hover { color: var(--emerald); }
+@media (max-width: 480px) {
+  .book-modal-inner { padding: 1.5rem; }
 }
