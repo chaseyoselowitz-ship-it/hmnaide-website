@@ -8,6 +8,8 @@ export const TESTIMONIALS = [
     quote:
       'Started working with Chase, learning how to utilize my body, work around the aches and pains, and just feel all around better.',
     name: 'Jeff Smith',
+    img: '10',
+    video: 'jeff-smith',
     role: '15 years in construction',
   },
   {
@@ -16,6 +18,7 @@ export const TESTIMONIALS = [
     quote:
       'I had a dislocation problem with my shoulders for years. Now when I get caught in armbars or kimuras, I’m fully confident defending it.',
     name: 'Mohammed Shuman',
+    img: '12',
     role: 'Sales professional, BJJ competitor',
   },
   {
@@ -24,6 +27,8 @@ export const TESTIMONIALS = [
     quote:
       'The stingers I used to get weekly went to every six to eight months. I can’t recommend him enough.',
     name: 'Martin Corvetto',
+    img: '11',
+    video: 'martin-corvetto',
     role: 'BJJ black belt, No Gi Worlds champion',
   },
   {
@@ -32,6 +37,7 @@ export const TESTIMONIALS = [
     quote:
       'Now I can bend down, hit a full squat, pop up, with less popping in my knee. I’m almost back to world championship form.',
     name: 'Jose Pagan',
+    img: '08',
     role: 'BJJ black belt, No Gi Worlds champion',
   },
   {
@@ -40,6 +46,8 @@ export const TESTIMONIALS = [
     quote:
       'I come in before I spar and it gets me ready and stronger for the next day. My neck injuries are better and I recover faster.',
     name: 'Jacque Amorim',
+    img: '03',
+    video: 'jacqueline-amorim',
     role: 'UFC strawweight, BJJ black belt',
   },
   {
@@ -47,6 +55,7 @@ export const TESTIMONIALS = [
     headline: 'Career-best results',
     quote: 'Some of the best results I’ve had in my competitive career.',
     name: 'Nick Salles',
+    img: '01',
     role: 'BJJ black belt',
   },
 ];

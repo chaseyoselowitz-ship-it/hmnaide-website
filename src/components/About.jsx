@@ -1,6 +1,4 @@
-// v8 · founder credibility, placed before the philosophy (the founder is the
-// product). Photo left, story right, credential strip underneath. The full
-// long-form story lives on the About page.
+// Founder story: photo left, story right, credentials underneath.
 const CREDS = [
   'Certified Strength & Conditioning Specialist (NSCA)',
   'Doctor of Physical Therapy candidate',
@@ -11,22 +9,24 @@ const CREDS = [
 
 export default function About() {
   return (
-    <section id="about" className="section border-top">
+    <section id="about" className="section">
       <div className="container">
         <div className="about-grid">
           <div className="about-media">
             <img
               className="about-photo"
-              src="/chase.png"
+              src="/chase.jpg"
+              width="1040"
+              height="1300"
               alt="Chase Yoselowitz, founder of HMN AIDE"
             />
           </div>
           <div className="about-copy">
-            <h2 className="section-head">Why I built this.</h2>
+            <h2 className="sec-title about-title">Built after my own injury.</h2>
             <p>
               Movement has been my thing my whole life, and martial arts is
               where it all started. In 2022, training for Pan Ams, I hurt my
-              back badly and the usual treatment routes didn&rsquo;t help. The
+              back badly and the usual routes didn&rsquo;t help. The
               ER found nothing wrong, gave me pain meds, and sent me home. What
               got me back wasn&rsquo;t rest. It was training: progressive load,
               week after week.
@@ -34,7 +34,7 @@ export default function About() {
             <p>
               Most trainers are afraid of injuries. Most clinics are afraid of
               hard training. HMN AIDE is built in the gap between them: training
-              that pushes you, grounded in rehab science.
+              that pushes you, grounded in exercise science.
             </p>
             <p className="about-name">Chase Yoselowitz, CSCS · Founder</p>
             <ul className="about-creds">

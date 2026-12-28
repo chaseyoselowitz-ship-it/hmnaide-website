@@ -31,7 +31,7 @@ function place(e) {
 }
 
 function directionsUrl(e) {
-  const q = [e.venue, e.city || 'South Florida', 'FL'].join(' ');
+  const q = [e.venue, e.address, e.city || 'South Florida', 'FL'].filter(Boolean).join(' ');
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
@@ -77,9 +77,7 @@ function AccessTag({ access }) {
 
 function EventActions({ event }) {
   if (event.access === 'members') {
-    return (
-      <p className="event-note">For {event.venue} members.</p>
-    );
+    return <p className="event-note">For {event.venue} members.</p>;
   }
   return (
     <div className="event-actions">
@@ -103,100 +101,150 @@ function EventActions({ event }) {
           Add to calendar
         </a>
       )}
-      <a
-        className="btn-pill"
-        href={directionsUrl(event)}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a className="btn-pill" href={directionsUrl(event)} target="_blank" rel="noreferrer">
         Directions
       </a>
     </div>
   );
 }
 
-function EventRow({ event }) {
+// Upcoming: the post's cover beside the date, venue and actions.
+function UpcomingCard({ event }) {
   return (
-    <li className="event-row">
-      <div className="event-date">
-        {event.date ? (
-          <>
-            <span className="event-day">{fmt(event.date, { day: 'numeric' })}</span>
-            <span className="event-dow">
-              {fmt(event.date, { weekday: 'short', month: 'short' })}
-            </span>
-          </>
-        ) : (
-          <span className="event-day event-day--tba">TBA</span>
-        )}
-      </div>
-      <div className="event-main">
+    <li className="up-card">
+      {event.image && (
+        <a className="up-media" href={event.post} target="_blank" rel="noreferrer">
+          <img src={event.image} alt={`${event.title} at ${event.venue}`} width="800" height="1000" />
+        </a>
+      )}
+      <div className="up-body">
+        <p className="up-date">
+          {event.date
+            ? fmt(event.date, { weekday: 'long', month: 'long', day: 'numeric' })
+            : 'Date to be confirmed'}
+          <span>{event.date ? formatTimes(event) : ''}</span>
+        </p>
+        <h3 className="up-title">{event.title}</h3>
+        <p className="up-place">
+          {event.venue}, {event.city}
+        </p>
         <div className="event-meta">
           <AccessTag access={event.access} />
-          <span>{event.date ? formatTimes(event) : 'Date TBA'}</span>
+          {event.note && <span>{event.note}</span>}
         </div>
-        <h3 className="event-title">{event.title}</h3>
-        <p className="event-place">{place(event)}</p>
+        <EventActions event={event} />
+        {event.post && (
+          <a className="text-link up-post" href={event.post} target="_blank" rel="noreferrer">
+            See the post on Instagram &rarr;
+          </a>
+        )}
       </div>
-      <EventActions event={event} />
+    </li>
+  );
+}
+
+// Past: a grid of Instagram covers, each opening its post.
+function PastCard({ event }) {
+  return (
+    <li>
+      <a className="past-card" href={event.post} target="_blank" rel="noreferrer">
+        <span className="past-media">
+          <img
+            src={event.image}
+            alt={`${event.title} at ${event.venue}`}
+            width="800"
+            height="1000"
+            loading="lazy"
+          />
+          {event.reel && (
+            <span className="past-reel" aria-label="Reel">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+              </svg>
+            </span>
+          )}
+        </span>
+        <span className="past-venue">{event.venue}</span>
+        <span className="past-meta">
+          {event.city} · {fmt(event.date, { month: 'short', year: 'numeric' })}
+        </span>
+      </a>
     </li>
   );
 }
 
 export default function Events() {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: TZ });
-  const upcoming = EVENTS.filter((e) => !e.date || e.date >= today).sort(
-    (a, b) => (a.date || '9999').localeCompare(b.date || '9999'),
+  const upcoming = EVENTS.filter((e) => !e.date || e.date >= today).sort((a, b) =>
+    (a.date || '9999').localeCompare(b.date || '9999'),
   );
-
-  // Group into months, keeping undated events in their own group at the end.
-  const groups = [];
-  for (const e of upcoming) {
-    const key = e.date ? fmt(e.date, { month: 'long', year: 'numeric' }) : 'Date to be confirmed';
-    const last = groups[groups.length - 1];
-    if (last && last.key === key) last.events.push(e);
-    else groups.push({ key, events: [e] });
-  }
+  const past = EVENTS.filter((e) => e.date && e.date < today).sort((a, b) =>
+    b.date.localeCompare(a.date),
+  );
+  const pastCards = past.filter((e) => e.image && e.post);
 
   return (
     <>
       <Header />
       <main className="events-page">
         <div className="container">
-          <h1 className="section-head events-head">Upcoming workshops.</h1>
-          <div className="rule-accent" />
+          <h1 className="sec-title events-title">Upcoming and past workshops</h1>
           <p className="events-intro">
-            Free mobility workshops across South Florida.
+            Mobility workshops at gyms, markets and events across South Florida. Most
+            are free and open to all.
           </p>
 
-          {upcoming.length === 0 ? (
-            <p className="events-empty">
-              No workshops scheduled right now. Check back soon, or follow{' '}
-              <a href="https://www.instagram.com/hmnaide.clinic">@hmnaide.clinic</a>{' '}
-              for new dates.
-            </p>
-          ) : (
-            groups.map((g) => (
-              <section key={g.key} className="event-group">
-                <h2 className="event-group-head">{g.key}</h2>
-                <ul className="event-list">
-                  {g.events.map((e) => (
-                    <EventRow key={e.id} event={e} />
-                  ))}
-                </ul>
-              </section>
-            ))
-          )}
+          <section className="events-block" aria-labelledby="upcoming-head">
+            <h2 className="events-h2" id="upcoming-head">
+              Upcoming
+            </h2>
+            {upcoming.length === 0 ? (
+              <p className="events-empty">
+                New dates are announced on Instagram first. Follow{' '}
+                <a href="https://www.instagram.com/hmnaide.clinic">@hmnaide.clinic</a> to hear
+                about the next one.
+              </p>
+            ) : (
+              <ul className="up-list">
+                {upcoming.map((e) => (
+                  <UpcomingCard key={e.id} event={e} />
+                ))}
+              </ul>
+            )}
+          </section>
 
-          <section className="events-host border-top">
+          <section className="events-block" aria-labelledby="past-head">
+            <div className="events-h2-row">
+              <h2 className="events-h2" id="past-head">
+                Past
+              </h2>
+              <a
+                className="text-link"
+                href="https://www.instagram.com/hmnaide.clinic"
+                target="_blank"
+                rel="noreferrer"
+              >
+                More on Instagram &rarr;
+              </a>
+            </div>
+            <ul className="past-grid">
+              {pastCards.map((e) => (
+                <PastCard key={e.id} event={e} />
+              ))}
+            </ul>
+          </section>
+
+          <section className="events-host-panel" aria-labelledby="host-head">
             <div>
-              <span className="label">Host one</span>
-              <p className="events-host-copy">
-                Want a free mobility workshop at your gym, club or event?
+              <h2 className="events-host-title" id="host-head">
+                Host a workshop at your gym
+              </h2>
+              <p className="events-host-sub">
+                For gyms, clubs, markets and teams.
               </p>
             </div>
             <a href="/contact-us" className="btn-pill btn-pill--primary">
-              Get in touch
+              Host a workshop
             </a>
           </section>
         </div>
@@ -205,3 +253,4 @@ export default function Events() {
     </>
   );
 }
+

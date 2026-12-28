@@ -11,19 +11,19 @@ export default function Footer() {
               <Logo size={64} />
             </div>
             <p className="footer-tag">Strength · Mobility · Recovery</p>
-            <p className="footer-loc">In person &rarr; Davie · East Boca · West Delray</p>
+            <p className="footer-loc">Davie · East Boca · West Delray, Florida</p>
           </div>
           <div className="footer-col">
-            <div className="footer-header">Explore</div>
-            <a href="/#approach" className="footer-link">Approach</a>
+            <div className="footer-header">Site</div>
+            <a href="/#how" className="footer-link">How it works</a>
             <a href="/#results" className="footer-link">Results</a>
-            <a href="/#workshops" className="footer-link">Workshops</a>
-            <a href="/events" className="footer-link">Events</a>
-            <a href="/#faq" className="footer-link">FAQ</a>
             <a href="/pricing" className="footer-link">Pricing</a>
+            <a href="/events" className="footer-link">Workshops</a>
+            <a href="/#faq" className="footer-link">FAQ</a>
+            <a href="https://hmnaide.substack.com/" className="footer-link">Newsletter</a>
           </div>
           <div className="footer-col">
-            <div className="footer-header">Connect</div>
+            <div className="footer-header">Contact</div>
             <a href={BOOK_HREF} onClick={openPicker} className="footer-link">
               Book your visit
             </a>
@@ -47,7 +47,7 @@ export default function Footer() {
         <div
           className="border-top"
           style={{
-            marginTop: '4rem',
+            marginTop: 'clamp(2.5rem, 5vw, 4rem)',
             paddingTop: '1rem',
             display: 'flex',
             justifyContent: 'space-between',
