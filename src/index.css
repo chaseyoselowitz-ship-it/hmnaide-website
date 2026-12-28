@@ -358,44 +358,51 @@ header.is-scrolled {
   color: var(--emerald-deep);
 }
 
-/* Visual section */
+/* Closing CTA (homepage) */
 .visual-section {
-  height: 80vh;
-  position: relative;
+  padding: 6rem 0;
   border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
   background: var(--ink);
 }
-
-.circle-trigger {
-  width: 200px;
-  height: 200px;
-  border: 1px solid var(--w-rule);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.closing-cta {
   text-align: center;
-  color: var(--paper);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.3s, background 0.3s, border-color 0.3s;
-  z-index: 10;
-  backdrop-filter: blur(4px);
+  background: var(--tint);
+  border: 1px solid rgba(19, 165, 114, 0.35);
+  border-radius: 20px;
+  padding: 4rem 2rem;
+}
+.closing-cta-title {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.closing-cta-sub {
+  color: var(--w-body);
+  font-size: 1.1rem;
+  margin: 1rem auto 0;
+  max-width: 48ch;
+}
+.closing-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+}
+.closing-cta-locs {
+  margin-top: 1.75rem;
+  color: var(--w-eyebrow);
+  font-size: 0.9rem;
+}
+@media (max-width: 600px) {
+  .visual-section { padding: 3.5rem 0; }
+  .closing-cta { padding: 2.75rem 1.25rem; }
+  .closing-cta-actions .btn-pill { width: 100%; }
 }
 
-.circle-trigger:hover {
-  transform: scale(1.1);
-  border-color: var(--emerald);
-  background: rgba(19, 165, 114, 0.08);
-}
+
 
 /* Footer */
 footer {
@@ -852,29 +859,8 @@ footer {
   max-width: 62ch;
 }
 
-/* Closing CTA band (repurposed visual section) */
-.circle-trigger--cta {
-  width: 150px;
-  height: 150px;
-  text-decoration: none;
-  background: var(--emerald);
-  border-color: var(--emerald);
-  color: var(--emerald-ink);
-  font-weight: 800;
-  backdrop-filter: none;
-}
 
-.circle-trigger--cta:hover {
-  background: var(--emerald-deep);
-  border-color: var(--emerald-deep);
-  transform: scale(1.1);
-}
 
-.visual-tag {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--w-body);
-}
 
 /* Footer copy */
 .footer-tag {
@@ -1049,29 +1035,8 @@ footer {
   border-color: var(--emerald-deep);
 }
 
-/* Final CTA stack */
-.visual-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 2.5rem;
-  padding: 0 2rem;
-}
 
-.visual-head {
-  font-size: clamp(1.75rem, 4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
 
-.visual-tagline {
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--w-body);
-  max-width: none;
-}
 
 @media (max-width: 900px) {
   .tcard-grid { grid-template-columns: repeat(2, 1fr); }
