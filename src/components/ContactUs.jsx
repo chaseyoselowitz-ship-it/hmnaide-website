@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
-import { CALENDLY_URL, openCalendly } from '../calendly.js'
+import { BOOK_HREF } from '../booking.js'
 
 // Submissions are sent through Formspree (form ID mbdvwzek).
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mbdvwzek';
@@ -45,13 +45,9 @@ export default function ContactUs() {
                 out the form below.
               </p>
               <p className="contact-alt">
-                Looking to book coaching?{' '}
-                <a
-                  className="contact-alt-link"
-                  href={CALENDLY_URL}
-                  onClick={openCalendly}
-                >
-                  Book your call.
+                Looking for coaching?{' '}
+                <a className="contact-alt-link" href={BOOK_HREF}>
+                  Book your first visit.
                 </a>
               </p>
 

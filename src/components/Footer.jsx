@@ -1,5 +1,5 @@
 import Logo from './Logo';
-import { CALENDLY_URL, openCalendly } from '../calendly.js'
+import { BOOK_HREF, CONTACT_EMAIL, CONTACT_HREF } from '../booking.js'
 
 export default function Footer() {
   return (
@@ -11,8 +11,7 @@ export default function Footer() {
               <Logo size={64} />
             </div>
             <p className="footer-tag">Strength · Mobility · Recovery</p>
-            <p className="footer-loc">South Florida &rarr; In person</p>
-            <p className="footer-loc">Remote &rarr; Worldwide</p>
+            <p className="footer-loc">In person &rarr; Davie · East Boca · West Delray</p>
           </div>
           <div className="footer-col">
             <div className="footer-header">Explore</div>
@@ -25,15 +24,14 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <div className="footer-header">Connect</div>
-            <a
-              href={CALENDLY_URL}
-          onClick={openCalendly}
-              className="footer-link"
-            >
-              Book your call
+            <a href={BOOK_HREF} className="footer-link">
+              Book your first visit
+            </a>
+            <a href={CONTACT_HREF} className="footer-link">
+              {CONTACT_EMAIL}
             </a>
             <a href="/contact-us" className="footer-link">
-              Contact
+              Host a workshop
             </a>
             <a
               href="https://www.instagram.com/hmnaide.clinic"

@@ -1,5 +1,6 @@
 import DitherCanvas from './DitherCanvas';
-import { CALENDLY_URL, openCalendly } from '../calendly.js'
+import { BOOK_HREF } from '../booking.js'
+import { FIRST_VISIT, usd } from '../prices.js'
 
 export default function Hero() {
   return (
@@ -14,20 +15,15 @@ export default function Hero() {
           coaching, for everyday athletes up to world champions.
         </p>
         <div className="hero-ctas">
-          <a
-            href={CALENDLY_URL}
-            onClick={openCalendly}
-            className="link-small link-small--primary"
-          >
-            BOOK YOUR CALL ⊕
+          <a href={BOOK_HREF} className="link-small link-small--primary">
+            Book your first visit · {usd(FIRST_VISIT.price)}
           </a>
-          {/* Phones only: the mobile header has no room for the Pricing pill */}
           <a href="/pricing" className="link-small hero-pricing">
-            SEE PRICING →
+            See pricing →
           </a>
         </div>
         <span className="hero-micro">
-          South Florida in person · Worldwide remote
+          60-min assessment + first session · Davie · East Boca · West Delray
         </span>
       </div>
     </section>

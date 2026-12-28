@@ -1,4 +1,4 @@
-import { CALENDLY_URL, openCalendly } from '../calendly.js'
+import { BOOK_HREF } from '../booking.js'
 
 export default function VisualSection() {
   return (
@@ -7,12 +7,8 @@ export default function VisualSection() {
         <p className="visual-tagline">
           Really good recovery is the kind you built in advance.
         </p>
-        <a
-          href={CALENDLY_URL}
-          onClick={openCalendly}
-          className="circle-trigger circle-trigger--cta"
-        >
-          Start
+        <a href={BOOK_HREF} className="circle-trigger circle-trigger--cta">
+          Book
         </a>
       </div>
     </section>
