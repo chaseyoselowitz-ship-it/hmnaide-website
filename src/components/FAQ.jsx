@@ -24,20 +24,20 @@ const FAQS = [
       'People returning from injury who want to get back to the things they love',
       'Active people in their 30s, 40s, and 50s who want to stay strong for the long haul',
       'People who’ve bounced through PT clinics and online programs and are tired of the cycle',
-      'If you’re somewhere in there, we should talk.',
+      'If you’re somewhere in there, book your first visit.',
     ],
   },
   {
     n: '03',
     q: 'What should I think about before reaching out?',
     a: [
-      'A few things worth getting clear on before the call:',
+      'A few things worth getting clear on before your first visit:',
       'What you actually want out of this. Get back to a sport? Get stronger? Stop hurting? Get in better shape?',
       'What you’ve already tried and what didn’t work',
       'Your injury history, even the stuff you think is healed',
       'How much time you can realistically give this each week',
       'Whether you’re looking for someone to tell you what to do, or someone to work with you on the why',
-      'The more honest you are with yourself before the call, the faster we can figure out if it’s a fit.',
+      'The more honest you are with yourself before your first visit, the more we get done in it.',
     ],
   },
   {
@@ -57,10 +57,11 @@ const FAQS = [
   },
   {
     n: '06',
-    q: 'What’s the difference between the packages?',
+    q: 'How much does it cost?',
     a: [
-      'What we find in your first session decides the program; the package decides how much of me you get.',
+      'Every price is published. Everyone starts with a $150 first visit: 60 minutes, a full assessment and your first session. After that you choose Weekly 30 ($499/month), Weekly 60 ($899/month) or pay as you go ($250 a visit).',
     ],
+    link: { href: '/pricing', text: 'See full pricing →' },
   },
 ];
 
@@ -81,6 +82,11 @@ export default function FAQ() {
                 {f.a.map((line, j) => (
                   <p key={j}>{line}</p>
                 ))}
+                {f.link && (
+                  <a className="faq-capture" href={f.link.href}>
+                    {f.link.text}
+                  </a>
+                )}
                 {f.capture && (
                   <a className="faq-capture" href="/contact-us">
                     {f.capture}

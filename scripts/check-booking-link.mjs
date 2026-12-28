@@ -1,7 +1,7 @@
-// Checks that the site's Calendly booking link actually works, so a paused,
-// renamed or deleted event never leaves every "book" button on a dead page.
+// Checks that every location's Calendly booking link actually works, so a
+// paused, renamed or deleted event never leaves a "Book" button on a dead page.
 //
-//   node scripts/check-booking-link.mjs            check the link in the code
+//   node scripts/check-booking-link.mjs            check the links in the code
 //   node scripts/check-booking-link.mjs --live URL also check the deployed site
 //
 // For each link it confirms that:
@@ -10,7 +10,7 @@
 //   3. there is at least one open time to book
 // Exits 1 with a plain-English reason if any check fails.
 
-import { CALENDLY_URL } from '../src/calendly.js';
+import { LOCATIONS } from '../src/booking.js';
 
 const LOOKUP = 'https://calendly.com/api/booking/event_types/lookup';
 
@@ -78,8 +78,16 @@ async function liveLinks(siteUrl) {
 }
 
 const liveIndex = process.argv.indexOf('--live');
-const targets = [{ where: 'code (src/calendly.js)', url: CALENDLY_URL }];
 let failed = false;
+const targets = [];
+for (const loc of LOCATIONS) {
+  if (loc.bookingUrl) {
+    targets.push({ where: `code (src/booking.js, ${loc.name})`, url: loc.bookingUrl });
+  } else {
+    console.log(`✗ code (src/booking.js, ${loc.name}): no bookingUrl yet, so its Book button emails Chase instead of taking a booking.`);
+    failed = true;
+  }
+}
 
 if (liveIndex !== -1) {
   const site = process.argv[liveIndex + 1];

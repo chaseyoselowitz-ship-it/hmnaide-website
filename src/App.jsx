@@ -3,7 +3,6 @@ import Hero from './components/Hero';
 import SocialProof from './components/SocialProof';
 import About from './components/About';
 import Approach from './components/Approach';
-import Packages from './components/Packages';
 import WhoItsFor from './components/WhoItsFor';
 import Testimonials from './components/Testimonials';
 import Workshops from './components/Workshops';
@@ -18,7 +17,6 @@ export default function App() {
       <Hero />
       <SocialProof />
       <About />
-      <Packages />
       <Approach />
       <WhoItsFor />
       <Testimonials />

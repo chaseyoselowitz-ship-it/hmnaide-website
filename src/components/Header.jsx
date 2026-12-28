@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Logo from './Logo';
-import { CALENDLY_URL, openCalendly } from '../calendly.js'
+import BookingModal from './BookingModal';
+import { BOOK_HREF, openPicker } from '../booking.js'
 
 export default function Header() {
   // The header is fixed and transparent over the hero. Once the page scrolls
@@ -20,7 +21,7 @@ export default function Header() {
         <Logo size={56} variant="white" />
       </a>
       <nav className="nav-group">
-        <a href="/pricing" className="btn-pill">Pricing</a>
+        <a href="/pricing" className="btn-pill nav-pricing">Pricing</a>
         <a href="/#approach" className="btn-pill nav-hide-sm">Approach</a>
         <a href="/#results" className="btn-pill nav-hide-sm">Results</a>
         <a href="/#who" className="btn-pill nav-hide-md">Who it&rsquo;s for</a>
@@ -28,14 +29,11 @@ export default function Header() {
         <a href="https://hmnaide.substack.com/" className="btn-pill nav-hide-md">
           Newsletter
         </a>
-        <a
-          href={CALENDLY_URL}
-          onClick={openCalendly}
-          className="btn-pill nav-apply"
-        >
-          Book your call
+        <a href={BOOK_HREF} onClick={openPicker} className="btn-pill btn-pill--primary nav-apply">
+          Book your visit
         </a>
       </nav>
+      <BookingModal />
     </header>
   );
 }
