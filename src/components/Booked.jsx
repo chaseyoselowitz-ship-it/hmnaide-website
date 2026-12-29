@@ -25,7 +25,7 @@ const MESSAGES = {
   loading: ['Checking your payment.', 'This takes a few seconds.'],
   processing: [
     'Your payment is still processing.',
-    'We’ll email you a link to pick your time as soon as it clears.',
+    'Keep this page open. Reload it in a few minutes to pick your time.',
   ],
   invalid: ['We could not find a paid visit.', 'If you paid, email us and we’ll book you in.'],
   error: [
@@ -67,7 +67,7 @@ export default function Booked() {
   const [title, text] = ready
     ? [
         `You’re paid. Pick your time in ${booking.location}.`,
-        'If you already picked a time, check your email for the confirmation.',
+        'Keep this page open until you pick. If you already picked a time, check your email for the confirmation.',
       ]
     : MESSAGES[booking.status];
 
