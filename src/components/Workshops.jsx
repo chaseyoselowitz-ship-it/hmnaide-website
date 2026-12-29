@@ -31,15 +31,17 @@ export default function Workshops() {
             )}
           </div>
           <div className="workshops-copy">
-            <span className="label">Mobility Workshops</span>
-            <div className="rule-accent" />
-            <p>Mobility workshops for gyms, events, and teams.</p>
+            <h2 className="workshops-title">Mobility workshops</h2>
+            <p>
+              Free and ticketed sessions across South Florida, for gyms,
+              events and teams.
+            </p>
             <div className="workshops-actions">
               <a href="/events" className="btn-pill btn-pill--ink">
                 See upcoming workshops
               </a>
               <a href="/contact-us" className="btn-pill btn-pill--outline-ink">
-                Host one
+                Host a workshop
               </a>
             </div>
           </div>

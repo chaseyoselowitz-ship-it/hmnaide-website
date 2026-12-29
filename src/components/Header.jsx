@@ -1,9 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import BookingModal from './BookingModal';
 import { BOOK_HREF, openPicker } from '../booking.js'
 
+// Plain text links and one solid button, the way most well-made sites do it.
+// On phones the links move into a full-screen menu.
+const LINKS = [
+  { href: '/#how', label: 'How it works' },
+  { href: '/#results', label: 'Results' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/events', label: 'Workshops' },
+];
+
 export default function Header() {
+  const [open, setOpen] = useState(false);
+
   // The header is fixed and transparent over the hero. Once the page scrolls
   // it gets a dark backing (header.is-scrolled) so it never sits on top of
   // body copy.
@@ -15,25 +26,58 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', open);
+  }, [open]);
+
+  function book(e) {
+    setOpen(false);
+    openPicker(e);
+  }
+
   return (
+    <>
     <header>
       <a href="/" className="logo-link" aria-label="HMN AIDE home">
         <Logo size={56} variant="white" />
       </a>
-      <nav className="nav-group">
-        <a href="/pricing" className="btn-pill nav-pricing">Pricing</a>
-        <a href="/#approach" className="btn-pill nav-hide-sm">Approach</a>
-        <a href="/#results" className="btn-pill nav-hide-sm">Results</a>
-        <a href="/#who" className="btn-pill nav-hide-md">Who it&rsquo;s for</a>
-        <a href="/events" className="btn-pill nav-hide-sm">Events</a>
-        <a href="https://hmnaide.substack.com/" className="btn-pill nav-hide-md">
-          Newsletter
-        </a>
-        <a href={BOOK_HREF} onClick={openPicker} className="btn-pill btn-pill--primary nav-apply">
+      <nav className="nav-links" aria-label="Main">
+        {LINKS.map((l) => (
+          <a key={l.href} href={l.href} className="nav-link">
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <div className="nav-actions">
+        <a href={BOOK_HREF} onClick={book} className="btn-pill btn-pill--primary nav-apply">
           Book your visit
         </a>
-      </nav>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
       <BookingModal />
     </header>
+    <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`}>
+      <nav aria-label="Mobile">
+        {LINKS.map((l) => (
+          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <a href={BOOK_HREF} onClick={book} className="btn-pill btn-pill--primary mobile-menu-book">
+        Book your visit
+      </a>
+    </div>
+    </>
   );
 }
