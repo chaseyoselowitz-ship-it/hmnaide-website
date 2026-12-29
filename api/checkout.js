@@ -41,7 +41,7 @@ export async function POST(request) {
       if (isFirstVisit(s)) {
         return fail(
           409,
-          'This email has already been used for a first visit. Check your inbox for your booking link, or email us.',
+          'This email has already been used for a first visit. If you still need to pick a time, email us.',
         )
       }
     }
