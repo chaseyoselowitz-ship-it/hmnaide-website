@@ -15,7 +15,7 @@ export default function VisualSection() {
               </h2>
               <p className="closing-sub">
                 60 minutes, one to one, for {usd(FIRST_VISIT.price)}. No
-                membership needed. Davie · East Boca · West Delray
+                membership needed. Davie · Boca Raton · Delray Beach
               </p>
             </div>
             <div className="closing-actions">

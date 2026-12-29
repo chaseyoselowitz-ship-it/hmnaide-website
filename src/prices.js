@@ -97,7 +97,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Where are you located?',
-    a: 'We have locations in Davie, East Boca (Boca Raton) and West Delray (Delray Beach), Florida. If you’d prefer to train at home in South Florida, we can accommodate. Email us to ask.',
+    a: 'We have locations in Davie, Boca Raton and Delray Beach, Florida. If you’d prefer to train at home in South Florida, we can accommodate. Email us to ask.',
     email: true,
   },
   {

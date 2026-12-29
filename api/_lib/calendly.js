@@ -1,7 +1,7 @@
 // Server-only Calendly helpers.
 //
 // Each location needs one active Calendly event with this exact name:
-//   First visit: Davie / First visit: East Boca / First visit: West Delray
+//   First visit: Davie / First visit: Boca Raton / First visit: Delray Beach
 // The event must also collect the $150 through Stripe (set in Calendly).
 const API = 'https://api.calendly.com'
 const DAY = 24 * 60 * 60 * 1000

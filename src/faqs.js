@@ -11,7 +11,7 @@ export const HOME_FAQS = [
   {
     q: 'Where are you located?',
     a: [
-      'We coach in person at three South Florida locations: East Boca Raton, West Delray Beach and Davie. That covers southern Palm Beach County and Broward.',
+      'We coach in person at three South Florida locations: Boca Raton, Delray Beach and Davie. That covers southern Palm Beach County and Broward.',
       'If you’d prefer to train at home in South Florida, we can accommodate. Email us to ask.',
     ],
     link: { href: CONTACT_HREF, text: 'Email us' },

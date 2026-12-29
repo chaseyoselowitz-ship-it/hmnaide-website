@@ -11,7 +11,7 @@ export default function Footer() {
               <Logo size={64} />
             </div>
             <p className="footer-tag">Strength · Mobility · Recovery</p>
-            <p className="footer-loc">Davie · East Boca · West Delray, Florida</p>
+            <p className="footer-loc">Davie · Boca Raton · Delray Beach, Florida</p>
           </div>
           <div className="footer-col">
             <div className="footer-header">Site</div>

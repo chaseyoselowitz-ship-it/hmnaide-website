@@ -32,7 +32,7 @@ export default function Hero() {
           </span>
           <span className="hero-proof-text">
             <strong>Trusted by UFC fighters and world champions</strong>
-            <span>In person in Davie, East Boca and West Delray</span>
+            <span>In person in Davie, Boca Raton and Delray Beach</span>
           </span>
         </div>
       </div>

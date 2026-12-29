@@ -24,8 +24,8 @@ export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponen
 //            to open the location, once its Calendly event is on.
 export const LOCATIONS = [
   { id: 'davie', name: 'Davie', area: 'Davie, FL', address: '' },
-  { id: 'east-boca', name: 'East Boca', area: 'Boca Raton, FL', address: '', soon: true },
-  { id: 'west-delray', name: 'West Delray', area: 'Delray Beach, FL', address: '', soon: true },
+  { id: 'east-boca', name: 'Boca Raton', area: 'Boca Raton, FL', address: '', soon: true },
+  { id: 'west-delray', name: 'Delray Beach', area: 'Delray Beach, FL', address: '', soon: true },
 ]
 
 const OPEN_EVENT = 'hmn:book'
