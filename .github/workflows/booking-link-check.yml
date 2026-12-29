@@ -1,20 +1,13 @@
-# Makes sure every location's Calendly booking link always works.
+# Makes sure every location can always be booked.
 #
-# Every hour it checks the links in the code and the links on the live site:
-# the page loads, the event is bookable, and there are open times. If any of
-# that fails it opens a "booking-link-broken" issue (which emails Chase and
-# Liz), and closes the issue again once the link works.
-#
-# On pull requests it checks the link in the code only, so a PR that
-# breaks a link, or leaves a location without one, fails before it can be merged.
+# Every hour it asks the live site (/api/locations) if each location's Calendly
+# event is on and has open times. If not, it opens a "booking-link-broken"
+# issue (which emails Chase and Liz), and closes it once booking works again.
 name: Booking link check
 
 on:
   schedule:
     - cron: '17 * * * *' # hourly
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -35,19 +28,13 @@ jobs:
         with:
           node-version: 22
 
-      # The live site is only checked on the schedule: right after a push,
-      # Vercel may still be deploying and the old link would still be live.
-      - name: Check booking link
+      - name: Check booking
         run: |
           set -o pipefail
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            node scripts/check-booking-link.mjs --live https://www.hmnaide.clinic | tee result.txt
-          else
-            node scripts/check-booking-link.mjs | tee result.txt
-          fi
+          node scripts/check-booking-link.mjs https://www.hmnaide.clinic | tee result.txt
 
       - name: Open an issue if it broke
-        if: failure() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -62,7 +49,7 @@ jobs:
               cat result.txt
               echo '```'
               echo
-              echo "Fix: update that location's \`bookingUrl\` in \`src/booking.js\` (or turn the event back on in Calendly)."
+              echo "Fix: in Calendly, turn that event on, add open times, and name it like \`First visit: Davie\`."
               echo "This issue closes itself once the hourly check passes again."
               echo
               echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -71,7 +58,7 @@ jobs:
           fi
 
       - name: Close the issue once it works again
-        if: success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

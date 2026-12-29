@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PRICING_FAQS } from './src/prices.js'
 import { HOME_FAQS, faqText } from './src/faqs.js'
-import { BUSINESS, eventSchemas, headTags } from './src/seo.js'
+import { BUSINESS, PAGES, eventSchemas, headTags } from './src/seo.js'
 
 // Each page's FAQs, written as FAQPage structured data.
 const FAQ_PAGES = {
@@ -31,6 +31,9 @@ function seoHead() {
     name: 'seo-head',
     transformIndexHtml(html, ctx) {
       const page = ctx.path.split('/').pop() || 'index.html'
+      // Pages not listed in src/seo.js (like /booked, which is noindex) keep
+      // their own head untouched.
+      if (!PAGES[page]) return html
       const schemas = [BUSINESS]
       if (FAQ_PAGES[page]) schemas.push(faqPage(FAQ_PAGES[page]))
       if (page === 'events.html') schemas.push(...eventSchemas())
@@ -51,6 +54,7 @@ export default defineConfig({
         pricing: 'pricing.html',
         elon: 'elon.html',
         support: 'support.html',
+        booked: 'booked.html',
       },
     },
   },
