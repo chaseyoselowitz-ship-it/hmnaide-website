@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { LOCATIONS, CONTACT_HREF, onPickerOpen } from '../booking.js';
 import { FIRST_VISIT, usd } from '../prices.js';
 
+const OPEN = LOCATIONS.filter((loc) => !loc.soon);
+
 // The pop-up every "Book your visit" button opens. The visitor picks a
 // location, then pays on Stripe. Times only open after payment, on /booked.
 export default function BookingModal() {
@@ -72,10 +74,21 @@ export default function BookingModal() {
               <span>
                 <span className="book-modal-loc-name">{loc.name}</span>
                 <span className="book-modal-loc-area">
-                  {loc.address ? `${loc.address}, ${loc.area}` : loc.area}
+                  {loc.soon
+                    ? 'Coming soon'
+                    : loc.address
+                      ? `${loc.address}, ${loc.area}`
+                      : loc.area}
                 </span>
               </span>
-              <input type="radio" name="location" value={loc.id} required />
+              <input
+                type="radio"
+                name="location"
+                value={loc.id}
+                required
+                disabled={loc.soon}
+                defaultChecked={OPEN.length === 1 && loc === OPEN[0]}
+              />
             </label>
           ))}
         </fieldset>

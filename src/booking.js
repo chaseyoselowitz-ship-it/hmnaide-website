@@ -20,10 +20,12 @@ export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponen
 //   name     shown in the pop-up; also names the Calendly event
 //   area     city
 //   address  street address (optional)
+//   soon     true = shown as "Coming soon" and cannot be paid for. Delete it
+//            to open the location, once its Calendly event is on.
 export const LOCATIONS = [
   { id: 'davie', name: 'Davie', area: 'Davie, FL', address: '' },
-  { id: 'east-boca', name: 'East Boca', area: 'Boca Raton, FL', address: '' },
-  { id: 'west-delray', name: 'West Delray', area: 'Delray Beach, FL', address: '' },
+  { id: 'east-boca', name: 'East Boca', area: 'Boca Raton, FL', address: '', soon: true },
+  { id: 'west-delray', name: 'West Delray', area: 'Delray Beach, FL', address: '', soon: true },
 ]
 
 const OPEN_EVENT = 'hmn:book'

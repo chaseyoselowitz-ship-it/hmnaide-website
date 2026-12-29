@@ -15,7 +15,7 @@ const fail = (status, error) => Response.json({ error }, { status })
 export async function POST(request) {
   const body = await request.json().catch(() => null)
   const email = String(body?.email ?? '').trim().toLowerCase()
-  const loc = LOCATIONS.find((l) => l.id === body?.location)
+  const loc = LOCATIONS.find((l) => l.id === body?.location && !l.soon)
   if (!loc) return fail(400, 'Please choose a location.')
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return fail(400, 'Please enter a valid email.')
