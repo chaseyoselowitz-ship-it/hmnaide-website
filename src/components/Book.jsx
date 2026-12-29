@@ -2,36 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import { CONTACT_HREF } from '../booking.js';
+import { FIRST_VISIT, usd } from '../prices.js';
 
-// Where Stripe sends people after they pay. The server confirms the payment
-// before it hands over the Calendly times.
+// /book?location=davie: pick a time, then pay for it on the same screen. Both
+// steps happen inside Calendly, which takes the payment through Stripe.
 const WIDGET = 'https://assets.calendly.com/assets/external/widget';
 
 let request;
-function unlock() {
-  request ??= fetch('/api/booking', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      session_id: new URLSearchParams(window.location.search).get('session_id'),
-    }),
-  })
+function load() {
+  request ??= fetch(`/api/times${window.location.search}`)
     .then((res) => res.json())
     .catch(() => ({ status: 'error' }));
   return request;
 }
 
 const MESSAGES = {
-  loading: ['Checking your payment.', 'This takes a few seconds.'],
-  processing: [
-    'Your payment is still processing.',
-    'Keep this page open. Reload it in a few minutes to pick your time.',
-  ],
-  invalid: ['We could not find a paid visit.', 'If you paid, email us and we’ll book you in.'],
-  error: [
-    'We could not load the times.',
-    'Your payment is safe. Reload this page, or email us and we’ll book you in.',
-  ],
+  loading: ['Loading the open times.', 'This takes a few seconds.'],
+  invalid: ['Choose a location first.', 'Tap “Book your visit” at the top of the page.'],
+  closed: ['No open times right now.', 'Email us and we’ll find you a time.'],
+  error: ['We could not load the times.', 'Reload this page, or email us and we’ll book you in.'],
 };
 
 function Times({ url }) {
@@ -54,22 +43,22 @@ function Times({ url }) {
       js.remove();
     };
   }, [url]);
-  return <div className="booked-times" ref={ref} />;
+  return <div className="book-times" ref={ref} />;
 }
 
-export default function Booked() {
+export default function Book() {
   const [booking, setBooking] = useState({ status: 'loading' });
   useEffect(() => {
-    unlock().then(setBooking);
+    load().then(setBooking);
   }, []);
 
   const ready = booking.status === 'ready';
   const [title, text] = ready
     ? [
-        `You’re paid. Pick your time in ${booking.location}.`,
-        'Keep this page open until you pick. If you already picked a time, check your email for the confirmation.',
+        `Pick your time in ${booking.location}.`,
+        `Then pay ${usd(FIRST_VISIT.price)} on the same screen to book it.`,
       ]
-    : MESSAGES[booking.status];
+    : (MESSAGES[booking.status] ?? MESSAGES.error);
 
   return (
     <>
@@ -81,7 +70,7 @@ export default function Booked() {
             <p className="price-lede">{text}</p>
           </section>
           {ready && <Times url={booking.url} />}
-          <p className="booked-help">
+          <p className="book-help">
             {ready && (
               <>
                 Calendar not showing? <a href={booking.url}>Open it here</a>.{' '}

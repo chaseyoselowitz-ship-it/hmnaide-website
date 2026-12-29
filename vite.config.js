@@ -31,7 +31,7 @@ function seoHead() {
     name: 'seo-head',
     transformIndexHtml(html, ctx) {
       const page = ctx.path.split('/').pop() || 'index.html'
-      // Pages not listed in src/seo.js (like /booked, which is noindex) keep
+      // Pages not listed in src/seo.js (like /book, which is noindex) keep
       // their own head untouched.
       if (!PAGES[page]) return html
       const schemas = [BUSINESS]
@@ -54,7 +54,7 @@ export default defineConfig({
         pricing: 'pricing.html',
         elon: 'elon.html',
         support: 'support.html',
-        booked: 'booked.html',
+        book: 'book.html',
       },
     },
   },
