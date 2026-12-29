@@ -3,8 +3,8 @@
 // Every "Book your visit" button on the site calls openPicker, which opens the
 // booking pop-up (BookingModal, mounted by Header on every page):
 //   1. choose a location
-//   2. go to /book, which shows that location's Calendly times (api/times.js)
-//   3. pick a time and pay on the same screen. Calendly takes the payment
+//   2. see that location's Calendly times in the same pop-up (api/times.js)
+//   3. pick a time and pay there too. Calendly takes the payment
 //      through Stripe and only books the visit once it is paid.
 //
 // The server finds each location's Calendly event by name, and shows it only if
@@ -16,7 +16,7 @@ export const BOOK_HREF = '/pricing'
 export const CONTACT_EMAIL = 'chase@hmnaide.clinic'
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Question about HMN AIDE')}`
 
-//   id       used in the /book address
+//   id       sent to api/times.js
 //   name     shown in the pop-up; also names the Calendly event
 //   area     city
 //   address  street address (optional)
