@@ -7,7 +7,7 @@ const STEPS = [
   {
     tag: 'Book',
     title: 'Book your first visit',
-    body: 'Pick Davie, East Boca or West Delray and a time that suits you.',
+    body: 'Pick Davie, Boca Raton or Delray Beach and a time that suits you.',
     price: `${usd(FIRST_VISIT.price)} for your first visit and assessment`,
   },
   {
