@@ -49,7 +49,7 @@ jobs:
               cat result.txt
               echo '```'
               echo
-              echo "Fix: in Calendly, turn that event on, add open times, and name it like \`First visit: Davie\`."
+              echo "Fix: in Calendly, turn that event on, make sure it collects the \$150 payment, add open times, and name it like \`First visit: Davie\`."
               echo "This issue closes itself once the hourly check passes again."
               echo
               echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

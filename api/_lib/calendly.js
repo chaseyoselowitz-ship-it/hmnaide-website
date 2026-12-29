@@ -1,19 +1,14 @@
-// Server-only Calendly helpers. The event links never reach the browser, so
-// nobody can open the times without paying first.
+// Server-only Calendly helpers.
 //
 // Each location needs one active Calendly event with this exact name:
 //   First visit: Davie / First visit: East Boca / First visit: West Delray
+// The event must also collect the $150 through Stripe (set in Calendly).
 const API = 'https://api.calendly.com'
 const DAY = 24 * 60 * 60 * 1000
 
-async function call(path, body) {
+async function call(path) {
   const res = await fetch(`${API}${path}`, {
-    method: body ? 'POST' : 'GET',
-    headers: {
-      Authorization: `Bearer ${process.env.CALENDLY_TOKEN}`,
-      'Content-Type': 'application/json',
-    },
-    body: body && JSON.stringify(body),
+    headers: { Authorization: `Bearer ${process.env.CALENDLY_TOKEN}` },
   })
   if (!res.ok) throw new Error(`Calendly ${path.split('?')[0]} returned ${res.status}`)
   return res.json()
@@ -21,7 +16,7 @@ async function call(path, body) {
 
 const eventName = (loc) => `First visit: ${loc.name}`
 
-async function findEvent(loc) {
+export async function findEvent(loc) {
   const { resource: me } = await call('/users/me')
   const query = new URLSearchParams({ user: me.uri, active: 'true', count: '100' })
   const { collection } = await call(`/event_types?${query}`)
@@ -30,9 +25,10 @@ async function findEvent(loc) {
 
 // Why a location cannot be booked right now, or null if it can. Calendly
 // returns open times for 7 days at a time, so this looks at the next 4 weeks.
-export async function locationProblem(loc) {
-  const event = await findEvent(loc)
+export async function locationProblem(loc, event) {
   if (!event) return `no active Calendly event named "${eventName(loc)}"`
+  // Never let anyone book a first visit for free.
+  if (!event.is_paid) return 'the Calendly event does not collect payment'
   const start = Date.now() + 5 * 60 * 1000
   const weeks = await Promise.all(
     [0, 1, 2, 3].map((w) => {
@@ -45,16 +41,4 @@ export async function locationProblem(loc) {
     }),
   )
   return weeks.some((w) => w.collection.length) ? null : 'no open times in the next 4 weeks'
-}
-
-// A link that works for one booking only.
-export async function createSingleUseLink(loc) {
-  const event = await findEvent(loc)
-  if (!event) throw new Error(`No active Calendly event named "${eventName(loc)}"`)
-  const { resource } = await call('/scheduling_links', {
-    max_event_count: 1,
-    owner: event.uri,
-    owner_type: 'EventType',
-  })
-  return resource.booking_url
 }

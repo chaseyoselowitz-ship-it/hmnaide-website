@@ -1,14 +1,14 @@
-// How people start with HMN AIDE: they buy a $150 first visit, then book it.
+// How people start with HMN AIDE: they pick a time and pay $150 for a first visit.
 //
 // Every "Book your visit" button on the site calls openPicker, which opens the
 // booking pop-up (BookingModal, mounted by Header on every page):
-//   1. choose a location and enter an email
-//   2. pay on Stripe (api/checkout.js)
-//   3. land on /booked, which shows that location's Calendly times, but only
-//      once the payment is confirmed (api/booking.js)
+//   1. choose a location
+//   2. go to /book, which shows that location's Calendly times (api/times.js)
+//   3. pick a time and pay on the same screen. Calendly takes the payment
+//      through Stripe and only books the visit once it is paid.
 //
-// Calendly links must never go in this file or anywhere in src/: that would
-// let people book without paying. The server finds them (api/_lib/calendly.js).
+// The server finds each location's Calendly event by name, and shows it only if
+// it collects payment (api/_lib/calendly.js).
 
 // Where a Book button goes if JavaScript hasn't run: the pricing page.
 export const BOOK_HREF = '/pricing'
@@ -16,11 +16,11 @@ export const BOOK_HREF = '/pricing'
 export const CONTACT_EMAIL = 'chase@hmnaide.clinic'
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Question about HMN AIDE')}`
 
-//   id       saved on the Stripe payment
+//   id       used in the /book address
 //   name     shown in the pop-up; also names the Calendly event
 //   area     city
 //   address  street address (optional)
-//   soon     true = shown as "Coming soon" and cannot be paid for. Delete it
+//   soon     true = shown as "Coming soon" and cannot be booked. Delete it
 //            to open the location, once its Calendly event is on.
 export const LOCATIONS = [
   { id: 'davie', name: 'Davie', area: 'Davie, FL', address: '' },

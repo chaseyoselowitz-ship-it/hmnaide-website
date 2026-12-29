@@ -2049,24 +2049,7 @@ footer {
 .book-modal-loc-name { display: block; font-size: 1.1rem; font-weight: 800; }
 .book-modal-loc-area { display: block; color: var(--w-eyebrow); font-size: 0.9rem; margin-top: 0.15rem; }
 .book-modal-loc input { width: 1.25rem; height: 1.25rem; accent-color: var(--emerald); }
-.book-modal-email { display: block; margin-top: 1.25rem; font-weight: 700; }
-.book-modal-email input {
-  display: block;
-  width: 100%;
-  margin-top: 0.5rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--w-rule);
-  border-radius: 12px;
-  background: transparent;
-  color: var(--text-main);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-}
-.book-modal-email input:focus { border-color: var(--emerald); outline: none; }
-.book-modal-error { margin-top: 1rem; line-height: 1.5; font-weight: 700; }
-.book-modal-pay { width: 100%; margin-top: 1.25rem; }
-.book-modal-pay:disabled { opacity: 0.6; cursor: wait; }
+.book-modal-next { width: 100%; margin-top: 1.25rem; }
 .book-modal-alt { margin-top: 1.5rem; color: var(--w-eyebrow); font-size: 0.9rem; }
 .book-modal-alt a { color: var(--w-body); }
 .book-modal-alt a:hover { color: var(--emerald); }
@@ -2670,10 +2653,10 @@ footer { padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2rem); }
 /* In-page links (/#how, /#results, /#faq) stop below the fixed header. */
 section[id] { scroll-margin-top: 80px; }
 
-/* ===== /booked: Calendly times, shown after payment ===== */
-.booked-times { height: 1100px; margin-top: 2rem; }
+/* ===== /book: Calendly times and payment ===== */
+.book-times { height: 1100px; margin-top: 2rem; }
 @media (min-width: 1000px) {
-  .booked-times { height: 720px; }
+  .book-times { height: 720px; }
 }
-.booked-help { margin: 2rem 0 4rem; text-align: center; color: var(--w-body); }
-.booked-help a { color: var(--emerald); }
+.book-help { margin: 2rem 0 4rem; text-align: center; color: var(--w-body); }
+.book-help a { color: var(--emerald); }
