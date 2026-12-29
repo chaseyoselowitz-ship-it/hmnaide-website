@@ -2038,13 +2038,14 @@ footer {
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
-.book-modal-loc:hover,
+.book-modal-loc:not(:has(:disabled)):hover,
 .book-modal-loc:has(:checked),
 .book-modal-loc:has(:focus-visible) {
   border-color: var(--emerald);
   background: var(--tint);
   outline: none;
 }
+.book-modal-loc:has(:disabled) { opacity: 0.55; cursor: not-allowed; }
 .book-modal-loc-name { display: block; font-size: 1.1rem; font-weight: 800; }
 .book-modal-loc-area { display: block; color: var(--w-eyebrow); font-size: 0.9rem; margin-top: 0.15rem; }
 .book-modal-loc input { width: 1.25rem; height: 1.25rem; accent-color: var(--emerald); }
