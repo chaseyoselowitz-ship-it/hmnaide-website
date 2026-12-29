@@ -120,7 +120,7 @@ export default function BookingModal() {
             &larr; Change location
           </button>
           <h2 className="book-modal-title" id="book-modal-title">
-            Pick your time in {times.location}
+            Your first visit in {times.location}
           </h2>
           <Times url={times.url} />
         </div>
