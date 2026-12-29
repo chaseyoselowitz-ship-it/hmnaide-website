@@ -25,6 +25,13 @@ export default function DitherCanvas() {
     let frameId;
 
     function resize() {
+      // Phones fire resize when the address bar hides or shows mid-scroll.
+      // Rebuilding the canvas then makes the wave jump, so skip height-only
+      // changes on touch screens.
+      if (
+        width === window.innerWidth &&
+        window.matchMedia('(pointer: coarse)').matches
+      ) return;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width;
@@ -72,7 +79,18 @@ export default function DitherCanvas() {
     resize();
     draw();
 
+    // Stop drawing while the hero is off screen, so the rest of the page
+    // scrolls without this work running behind it.
+    const observer = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(frameId);
+      if (entries[entries.length - 1].isIntersecting) {
+        frameId = requestAnimationFrame(draw);
+      }
+    });
+    observer.observe(canvas);
+
     return () => {
+      observer.disconnect();
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(frameId);
     };

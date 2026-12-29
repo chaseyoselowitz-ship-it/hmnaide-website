@@ -17,10 +17,14 @@ export default function Header() {
 
   // The header is fixed and transparent over the hero. Once the page scrolls
   // it gets a dark backing (header.is-scrolled) so it never sits on top of
-  // body copy.
+  // body copy. It turns on past 24px and off below 4px, so small movements
+  // near the top can't switch it back and forth.
   useEffect(() => {
     const header = document.querySelector('header');
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const onScroll = () => {
+      const limit = header.classList.contains('is-scrolled') ? 4 : 24;
+      header.classList.toggle('is-scrolled', window.scrollY > limit);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
