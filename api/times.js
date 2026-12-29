@@ -18,6 +18,8 @@ export async function GET(request) {
     }
     const link = new URL(event.scheduling_url)
     link.searchParams.set('primary_color', '13a572')
+    // The pop-up's own heading already names the visit.
+    link.searchParams.set('hide_event_type_details', '1')
     return Response.json({ status: 'ready', url: link.toString(), location: loc.name })
   } catch (err) {
     console.error('Loading times failed:', err.message)
