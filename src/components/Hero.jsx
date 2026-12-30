@@ -3,7 +3,9 @@ import { BOOK_HREF, openPicker } from '../booking.js'
 
 // Faces under the buttons: proof right where people decide (borrowed from
 // the avatar row under ISO Meet's sign-up).
-const FACES = ['03', '11', '10', '06'];
+// Jacque Amorim, Daniel Maira, Martin Corvetto, Jose Pagan: the fighters
+// and champions from the athlete cards who have studio headshots.
+const FACES = ['03', '02', '11', '08'];
 
 export default function Hero() {
   return (
