@@ -3,9 +3,10 @@ import { BOOK_HREF, openPicker } from '../booking.js'
 
 // Faces under the buttons: proof right where people decide (borrowed from
 // the avatar row under ISO Meet's sign-up).
-// Jacque Amorim, Daniel Maira, Martin Corvetto, Jose Pagan: the fighters
-// and champions from the athlete cards who have studio headshots.
-const FACES = ['03', '02', '11', '08'];
+// Jacque Amorim, Vagner Rocha, Martin Corvetto, Jose Pagan: the fighters
+// and champions from the athlete cards. Vagner's photo is his Instagram
+// profile picture.
+const FACES = ['03.png', 'vagner-rocha.jpg', '11.png', '08.png'];
 
 export default function Hero() {
   return (
@@ -29,7 +30,7 @@ export default function Hero() {
         <div className="hero-proof">
           <span className="hero-faces" aria-hidden="true">
             {FACES.map((f) => (
-              <img key={f} src={`/social/${f}.png`} alt="" />
+              <img key={f} src={`/social/${f}`} alt="" />
             ))}
           </span>
           <span className="hero-proof-text">
