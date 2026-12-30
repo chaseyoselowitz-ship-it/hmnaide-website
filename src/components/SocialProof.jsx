@@ -1,6 +1,5 @@
-// Two rows moving in opposite directions (the pattern from ISO Meet's "For
-// everyone who creates"): real clients on top, the sports and goals they
-// train for underneath.
+// Real clients on a moving row (the pattern from ISO Meet's "For everyone who
+// creates"), then what people come in for, laid out still.
 const PEOPLE = [
   { img: '04', name: 'Zach Y.', role: 'Weekend warrior' },
   { img: '10', name: 'Jeff S.', role: '15 years in construction' },
@@ -16,18 +15,30 @@ const PEOPLE = [
   { img: '08', name: 'Jose P.', role: 'No Gi world champion' },
 ];
 
+// What people come in for. Shown as a still, wrapping list so it can be read
+// at a glance (a moving row was hard to read and couldn't be stopped on phones).
 const GOALS = [
-  'Jiu-jitsu', 'Back pain', 'Postpartum return to exercise', 'Golf', 'Getting back after surgery', 'MMA',
-  'Hyrox', 'Knee pain', 'Surfing', 'Lifting', 'Staying strong at 50',
-  'Shoulder injuries', 'Tennis and pickleball', 'Wrestling', 'CrossFit',
-  'Neck pain',
+  {
+    label: 'Aches and injuries',
+    items: [
+      'Back pain', 'Neck pain', 'Knee pain', 'Shoulder injuries',
+      'Getting back after surgery', 'Postpartum return to exercise',
+    ],
+  },
+  {
+    label: 'Sports and goals',
+    items: [
+      'Jiu-jitsu', 'MMA', 'Wrestling', 'Golf', 'Tennis and pickleball',
+      'Surfing', 'Hyrox', 'CrossFit', 'Lifting', 'Staying strong at 50',
+    ],
+  },
 ];
 
-function Row({ items, render, reverse }) {
+function Row({ items, render }) {
   // Rendered twice back-to-back so the loop is seamless.
   return (
     <div className="chip-marquee">
-      <div className={`chip-track${reverse ? ' chip-track--rev' : ''}`}>
+      <div className="chip-track">
         {[...items, ...items].map((it, i) => render(it, i))}
       </div>
     </div>
@@ -52,15 +63,20 @@ export default function SocialProof() {
           </span>
         )}
       />
-      <Row
-        reverse
-        items={GOALS}
-        render={(g, i) => (
-          <span className="chip" key={`${g}-${i}`} aria-hidden={i >= GOALS.length}>
-            {g}
-          </span>
-        )}
-      />
+      <div className="container">
+        <div className="goal-groups">
+          {GOALS.map((g) => (
+            <div className="goal-group" key={g.label}>
+              <h3 className="goal-label">{g.label}</h3>
+              <ul className="goal-list">
+                {g.items.map((it) => (
+                  <li className="chip" key={it}>{it}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -8,6 +8,7 @@ import { BOOK_HREF, openPicker } from '../booking.js'
 const LINKS = [
   { href: '/#how', label: 'How it works' },
   { href: '/#results', label: 'Results' },
+  { href: '/#about', label: 'About' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/events', label: 'Workshops' },
 ];
