@@ -17,6 +17,7 @@ export default function Footer() {
             <div className="footer-header">Site</div>
             <a href="/#how" className="footer-link">How it works</a>
             <a href="/#results" className="footer-link">Results</a>
+            <a href="/#about" className="footer-link">About</a>
             <a href="/pricing" className="footer-link">Pricing</a>
             <a href="/events" className="footer-link">Workshops</a>
             <a href="/#faq" className="footer-link">FAQ</a>
