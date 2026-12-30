@@ -22,7 +22,12 @@ export default function About() {
             />
           </div>
           <div className="about-copy">
+            <p className="about-mission">About HMN AIDE</p>
             <h2 className="sec-title about-title">Built after my own injury.</h2>
+            <p className="about-lede">
+              Our mission: help you train your way back from injury, then keep
+              you strong enough to do what you love.
+            </p>
             <p>
               Movement has been my thing my whole life, and martial arts is
               where it all started. In 2022, training for Pan Ams, I hurt my
