@@ -3,10 +3,10 @@ import { BOOK_HREF, openPicker } from '../booking.js'
 
 // Faces under the buttons: proof right where people decide (borrowed from
 // the avatar row under ISO Meet's sign-up).
-// Jacque Amorim, Vagner Rocha, Martin Corvetto, Jose Pagan: the fighters
-// and champions from the athlete cards. Vagner's photo is his Instagram
-// profile picture.
-const FACES = ['03.png', 'vagner-rocha.jpg', '11.png', '08.png'];
+// Jacque Amorim, Madison Porcelli, Suleyman Göktopal, Vagner Rocha: the
+// fighters and champions from the athlete cards. The last three are their
+// Instagram profile pictures, cut out onto the studio off-white (#f7f7f7).
+const FACES = ['03.png', 'madison-porcelli.jpg', 'suleyman-goktopal.jpg', 'vagner-rocha.jpg'];
 
 export default function Hero() {
   return (
