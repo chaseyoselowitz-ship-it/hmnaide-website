@@ -170,11 +170,11 @@ header {
   border-bottom: 1px solid transparent;
 }
 
-/* Scrolled: a dark backing so the header never sits on top of body copy */
+/* Scrolled: a dark backing so the header never sits on top of body copy.
+   Solid, with no backdrop-filter: the hero canvas repaints every frame, and
+   any see-through or blur here shows that as static while scrolling. */
 header.is-scrolled {
-  background: rgba(0, 0, 0, 0.88);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--ink);
   border-bottom-color: rgba(255, 255, 255, 0.08);
   padding-top: 1rem;
   padding-bottom: 1rem;
