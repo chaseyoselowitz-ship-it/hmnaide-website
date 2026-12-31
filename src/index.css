@@ -156,28 +156,40 @@ h1, h2, h3, h4 {
 }
 
 /* Header */
+/* One fixed height at every scroll position, so the logo and buttons never
+   move. Only the dark backing behind them changes, and it fades with opacity
+   alone, which the browser can animate smoothly while the page scrolls. */
 header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 2rem;
+  padding: 1.25rem 2rem;
   z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: background-color 0.25s ease, padding 0.25s ease, border-color 0.25s ease;
-  border-bottom: 1px solid transparent;
 }
 
-/* Scrolled: a dark backing so the header never sits on top of body copy */
-header.is-scrolled {
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(0, 0, 0, 0.88);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+/* Scrolled: the dark backing so the header never sits on top of body copy */
+header.is-scrolled::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  header::before { transition: none; }
 }
 
 /* Wordmark — logo face is 700, tight tracking */
@@ -1013,7 +1025,7 @@ footer {
   .nav-group { gap: 0.4rem; }
   .nav-group a:not(.nav-apply):not(.nav-pricing) { display: none; }
   .nav-pricing { white-space: nowrap; padding: 0.6rem 0.9rem; font-size: 0.75rem; }
-  header { padding: 1.25rem; gap: 0.75rem; }
+  header { padding: 1rem 1.25rem; gap: 0.75rem; }
   .nav-apply {
     white-space: nowrap;
     padding: 0.6rem 0.9rem;
@@ -1404,7 +1416,6 @@ footer {
 @media (max-width: 768px) {
   .section { padding: 4rem 0; }
   .section-head { margin-bottom: 2rem; }
-  header.is-scrolled { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 
   /* hero: the main button is a real, thumb-sized button on phones */
   .hero .link-small {
